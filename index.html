@@ -2,218 +2,400 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Gruppo Fassina · dal 1982 (demo)</title>
+<meta name="color-scheme" content="only light">
+<title>Gruppo Fassina · Car Village Milano (demo)</title>
 <meta name="description" content="Demo di restyling non ufficiale per il Gruppo Fassina, realizzata da CarlHost.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--night:#0D1424;--night2:#141E33;--blue:#1F4FB5;--blue2:#173c8c;--dust:#E2B26A;--paper:#F1F3F6;--ink:#0D1424;--muted:#5a6475;--line:rgba(13,20,36,.13)}
+:root{--n:#0B0D10;--n2:#13161A;--n3:#1C2026;--pa:#FF7A1A;--w:#F5F5F3;--ink:#101215;--muted:#5E646B;--mutD:#959BA3;--line:rgba(16,18,21,.1);--lineD:rgba(255,255,255,.09)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Albert Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--dust);outline-offset:3px;border-radius:4px}
-.cp{font-family:"Chakra Petch",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.95}
-.demo{background:#070b14;color:#aab5c8;font-size:12.5px;text-align:center;padding:7px 14px;position:relative;z-index:60}.demo b{color:#fff}.demo a{color:var(--dust)}
-.top{position:fixed;top:31px;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,44px);pointer-events:none}
-.top>*{pointer-events:auto;background:rgba(13,20,36,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:12px;color:#fff}
-.logo{padding:10px 16px;text-decoration:none;font-family:"Chakra Petch";font-weight:700;font-style:italic;font-size:20px;letter-spacing:.06em}
-.nav{display:flex;gap:2px;padding:5px}
-.nav a{text-decoration:none;font-size:14px;padding:9px 12px;border-radius:8px}
-.nav a:hover{background:rgba(255,255,255,.08)}
-.nav .wa{background:var(--blue);font-weight:700}
-@media(max-width:860px){.nav a:not(.wa){display:none}}
-.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:var(--night)}
-#gl{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(13,20,36,.85) 0%,rgba(13,20,36,.45) 36%,transparent 62%)}
-.hc{position:absolute;left:clamp(16px,4vw,44px);bottom:clamp(30px,8vh,80px);max-width:640px;color:#fff;z-index:2}
-.hc .k{font-family:"Chakra Petch";font-weight:600;color:var(--dust);font-size:15px;margin-bottom:12px}
-.hc h1{font-size:clamp(46px,6.2vw,100px)}
-.hc p{margin-top:18px;font-size:clamp(16px,1.3vw,19px);color:#d3dae6;max-width:500px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 21px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid transparent}
-.btn.b{background:var(--blue);color:#fff}.btn.b:hover{background:var(--blue2)}
-.btn.w{border-color:rgba(255,255,255,.45);color:#fff}.btn.w:hover{border-color:#fff}
+html{scroll-behavior:smooth}
+body{background:var(--w);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--pa);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1320px,100% - 48px);margin-inline:auto}
+.demo{position:relative;z-index:60;background:#000;color:#b7bcc2;font-size:12.5px;text-align:center;padding:7px 16px}
+.demo a{color:#fff;text-decoration:underline}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.02}
+em.s{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h2{font-size:clamp(36px,4.8vw,72px)}
+.lead{font-size:clamp(16.5px,1.3vw,19px);color:var(--muted);max-width:580px;margin-top:18px}
+.dk{background:var(--n);color:#fff}.dk .lead{color:var(--mutD)}
+.sec{padding:clamp(80px,10vw,140px) 0}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(34px,4.5vw,60px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .2s,background .2s,border-color .2s}
 .btn svg{width:18px;height:18px}
-.notes{position:absolute;right:clamp(16px,4vw,44px);top:110px;z-index:2;background:rgba(7,11,20,.8);border:1px solid rgba(226,178,106,.3);border-radius:12px;padding:14px 18px;color:#fff;min-width:230px}
-.notes small{display:block;font-size:12px;color:#97a3b8;margin-bottom:4px}
-.notes b{font-family:"Chakra Petch";font-weight:700;font-size:26px;color:var(--dust);letter-spacing:.02em}
-@media(max-width:760px){.notes{display:none}}
-.sec{max-width:1300px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(16px,4vw,44px)}
-.sec h2{font-size:clamp(40px,5.4vw,84px);max-width:900px}
-.sub{margin-top:16px;max-width:620px;font-size:clamp(16px,1.3vw,18.5px);color:#3d475a}
-.stage{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-top:44px}
-.st{padding:22px 18px 24px 0;border-bottom:1px solid var(--line);position:relative}
-.st .ps{font-family:"Chakra Petch";font-weight:600;font-size:13px;color:var(--blue)}
-.st b{display:block;font-family:"Chakra Petch";font-weight:700;font-size:36px;line-height:1;margin:6px 0}
-.st p{font-size:14.5px;color:#3d475a}
-@media(max-width:860px){.stage{grid-template-columns:1fr 1fr}}
-.big{background:var(--night);color:#fff}
-.big .sec{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(20px,4vw,60px);padding-top:clamp(60px,7vw,100px);padding-bottom:clamp(60px,7vw,100px)}
-.big b{font-family:"Chakra Petch";font-weight:700;font-size:clamp(54px,6.6vw,108px);line-height:.9;color:var(--dust);display:block}
-.big p{color:#c3ccdb;margin-top:10px;font-size:15.5px;max-width:300px}
-@media(max-width:800px){.big .sec{grid-template-columns:1fr}}
-.lux{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
-.lx{background:var(--night);color:#fff;border-radius:18px;padding:30px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
-.lx:nth-child(2){background:#2a2f26}
-.lx h3{font-family:"Chakra Petch";font-weight:700;font-size:36px}
-.lx p{color:#c3ccdb;font-size:15px;max-width:380px}
-.lx a{color:var(--dust);font-weight:700;text-decoration:none}
-@media(max-width:800px){.lux{grid-template-columns:1fr}}
-.brands{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-.brands span{font-family:"Chakra Petch";font-weight:600;font-size:18px;padding:8px 15px;border:1.5px solid var(--ink);border-radius:8px}
-.wa{background:var(--blue);color:#fff}
-.wa .sec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
-.wa .sub{color:#d2def7}
-.box{background:var(--blue2);border-radius:18px;padding:clamp(20px,3vw,28px)}
-.box .l{font-size:13px;color:#b5c8ef;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.chips button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:9px 13px;font-size:14.5px}
-.chips button.on{background:#fff;color:var(--ink);font-weight:700}
-.bub{background:#DCF8C6;color:#111b21;border-radius:14px 14px 4px 14px;padding:14px 16px;font-size:15px;margin-bottom:18px}
-.wa .btn.b{background:var(--dust);color:var(--ink)}
-@media(max-width:860px){.wa .sec{grid-template-columns:1fr}}
-footer{background:#070b14;color:#8996ab;font-size:13.5px}
-footer .in{max-width:1300px;margin:0 auto;padding:40px clamp(16px,4vw,44px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
-footer b{color:#fff}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform 1s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+.bp{background:var(--pa);color:#111}.bp:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.bw{background:#fff;color:var(--ink)}.bw:hover{background:#e9eaec}
+.bo{border:1px solid rgba(255,255,255,.25);color:#fff}.bo:hover{border-color:#fff}
+.bk{background:var(--ink);color:#fff}.bk:hover{background:#2b2e33}
+
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+.nav.solid{background:rgba(245,245,243,.86);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;height:72px;gap:24px}
+.logo b{font-size:20px;font-weight:700;letter-spacing:.22em}
+.logo span{display:block;font-size:11.5px;opacity:.65;letter-spacing:.02em;margin-top:2px}
+.nav nav{margin-left:auto;display:flex;align-items:center;gap:2px}
+.nl{padding:9px 14px;border-radius:999px;font-size:14.5px;font-weight:500;transition:background .2s}
+.nl:hover{background:rgba(127,127,127,.16)}
+.nav .btn{padding:11px 18px;margin-left:10px}
+.burger{display:none;margin-left:auto;width:44px;height:44px}
+.burger i{display:block;width:20px;height:2px;background:currentColor;margin:5px auto}
+.mm{position:fixed;inset:0;z-index:70;background:var(--n);color:#fff;padding:24px;display:flex;flex-direction:column;transform:translateY(-100%);transition:transform .5s cubic-bezier(.2,.8,.1,1)}
+.mm.open{transform:none}
+.mm a{font-size:32px;font-weight:600;letter-spacing:-.03em;padding:10px 0;border-bottom:1px solid var(--lineD)}
+.mm .x{align-self:flex-end;width:44px;height:44px;font-size:28px}
+
+/* hero village */
+.hero{position:relative;height:calc(100vh - 31px);min-height:660px;background:radial-gradient(80% 70% at 66% 55%,#171b21 0%,#0b0d10 70%);color:#fff;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,13,16,.92) 0%,rgba(11,13,16,.55) 32%,rgba(11,13,16,0) 55%),linear-gradient(0deg,rgba(11,13,16,.9),rgba(11,13,16,0) 28%)}
+.hc{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none}
+.hc .l{max-width:560px;pointer-events:auto}
+.kick{font-size:14px;color:var(--pa);font-weight:600}
+.hero h1{font-size:clamp(42px,5.2vw,82px);margin-top:16px}
+.hsub{color:#b4bac1;font-size:clamp(16px,1.25vw,18.5px);max-width:480px;margin-top:22px}
+.hb{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.hstats{position:absolute;left:0;right:0;bottom:0;padding-bottom:26px;pointer-events:none}
+.hstats .wrap{display:flex;gap:34px;flex-wrap:wrap}
+.hstats b{display:block;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.03em;line-height:1.05}
+.hstats span{font-size:13px;color:var(--mutD)}
+.plab{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .4s}
+.plab.on{opacity:1}
+.plab span{display:block;font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px;background:rgba(19,22,26,.78);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.plab.hot span{border-color:var(--pa);color:#fff;background:rgba(255,122,26,.18)}
+.pcard{position:absolute;z-index:4;width:280px;padding:16px 18px;border-radius:16px;background:rgba(19,22,26,.92);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.pcard.on{opacity:1;transform:none}
+.pcard b{font-size:17px}
+.pcard p{font-size:13.5px;color:#b4bac1;margin-top:4px;line-height:1.45}
+.pcard small{display:block;margin-top:8px;font-size:12px;color:var(--pa);font-weight:600}
+.hint{position:absolute;right:24px;bottom:28px;font-size:12.5px;color:#7c838b;pointer-events:none}
+
+/* supercar */
+.sup{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.sc{position:relative;border-radius:26px;overflow:hidden;min-height:560px;color:#fff;isolation:isolate;display:flex;align-items:flex-end}
+.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s cubic-bezier(.2,.8,.1,1)}
+.sc:hover img{transform:scale(1.04)}
+.sc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,0) 62%)}
+.sc .tx{padding:clamp(24px,3vw,40px);width:100%}
+.sc h3{font-size:clamp(32px,3.4vw,52px)}
+.sc p{color:#cfd3d8;margin-top:10px;max-width:460px}
+.sc .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:#cfd3d8}
+.sc .meta a{color:#fff;font-weight:600}
+.sc .acts{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+/* brands */
+.btabs{display:flex;gap:6px;flex-wrap:wrap}
+.btabs button{padding:10px 16px;border-radius:999px;font-weight:600;font-size:14.5px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:background .25s,color .25s,box-shadow .25s}
+.btabs button:hover{box-shadow:0 0 0 1px var(--ink)}
+.btabs button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:none}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.mc{background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:18px 18px 20px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;animation:pop .5s both}
+.mc:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--ink),0 20px 40px -24px rgba(0,0,0,.35)}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+.mc .im{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 60%,#f1f2f3,#fff)}
+.mc .im img{width:100%;height:100%;object-fit:contain}
+.mc small{font-size:12.5px;color:var(--muted);margin-top:10px}
+.mc b{font-size:19px;letter-spacing:-.02em;line-height:1.2}
+.mc .row{display:flex;gap:8px;margin-top:14px}
+.mc .row a{flex:1;text-align:center;padding:10px;border-radius:12px;font-weight:600;font-size:13.5px;background:var(--w)}
+.mc .row a:first-child{background:var(--ink);color:#fff}
+
+/* rally */
+.ps{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding:46px 0 10px;scrollbar-width:thin}
+.ps div{scroll-snap-align:start;padding:0 26px 0 0;position:relative}
+.ps div::before{content:"";position:absolute;top:-28px;left:0;right:0;height:2px;background:var(--lineD)}
+.ps div::after{content:"";position:absolute;top:-34px;left:0;width:14px;height:14px;border-radius:50%;background:var(--n);border:2px solid var(--pa)}
+.ps .k{font-size:12.5px;font-weight:700;color:var(--pa);letter-spacing:.04em}
+.ps b{display:block;font-size:24px;letter-spacing:-.03em;margin-top:4px}
+.ps p{color:var(--mutD);font-size:14.5px;margin-top:8px;max-width:250px}
+.rally{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;margin-bottom:40px}
+.rally img{border-radius:22px;width:100%;aspect-ratio:16/10;object-fit:cover}
+
+/* hours */
+.hrs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hc2{background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:22px}
+.hc2 h3{font-size:21px}
+.st{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--w)}
+.st i{width:8px;height:8px;border-radius:50%;background:#b3b8be}
+.st.open i{background:#21b45b;box-shadow:0 0 0 3px rgba(33,180,91,.2)}
+.hc2 ul{list-style:none;margin-top:14px;border-top:1px solid var(--line)}
+.hc2 li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.hc2 li span{color:var(--muted)}
+
+/* services */
+.svs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.svc{position:relative;border-radius:22px;overflow:hidden;min-height:300px;color:#fff;isolation:isolate;display:flex;align-items:flex-end;padding:24px}
+.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.svc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.05) 70%)}
+.svc.plain{background:var(--n2)}.svc.plain::before{display:none}
+.svc h3{font-size:24px}.svc p{color:#cfd3d8;font-size:14.5px;margin-top:6px}
+
+/* dropdown */
+.dd{position:relative}
+.ddb{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:12px 44px 12px 16px;border-radius:14px;background:var(--n3);border:1px solid var(--lineD);color:#fff;text-align:left;position:relative;transition:border-color .2s,box-shadow .2s}
+.ddb:hover{border-color:rgba(255,255,255,.3)}
+.ddb[aria-expanded=true]{border-color:var(--pa);box-shadow:0 0 0 4px rgba(255,122,26,.14)}
+.ddb small{font-size:12px;color:var(--mutD);font-weight:500}
+.ddb b{font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ddb svg{position:absolute;right:16px;top:50%;width:14px;height:14px;margin-top:-7px;transition:transform .3s}
+.ddb[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddl{position:absolute;z-index:30;top:calc(100% + 8px);left:0;right:0;max-height:300px;overflow:auto;list-style:none;background:#fff;color:var(--ink);border-radius:16px;padding:6px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.1,1)}
+.dd.open .ddl{opacity:1;transform:none;pointer-events:auto}
+.ddl li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:500;font-size:15px}
+.ddl li:hover,.ddl li.act{background:#f1f2f3}
+.ddl li em{font-style:normal;font-size:12px;color:var(--muted);margin-left:auto}
+.ddl li svg{flex:none;width:16px;height:16px;opacity:0;margin-left:auto;color:var(--pa)}
+.ddl li em+svg{margin-left:8px}
+.ddl li[aria-selected=true] svg{opacity:1}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:start}
+.comp{background:var(--n2);border-radius:26px;padding:clamp(22px,3vw,36px);box-shadow:0 0 0 1px var(--lineD)}
+.comp .g{display:grid;gap:12px}
+.bub{margin-top:20px;background:#DCF8C6;color:#111;border-radius:16px 16px 4px 16px;padding:14px 16px;font-size:15px;line-height:1.45}
+.bub small{display:block;text-align:right;font-size:11px;color:#55705a;margin-top:4px}
+.route{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13.5px;color:var(--mutD)}
+.route b{color:#fff}.route i{width:8px;height:8px;border-radius:50%;background:#5ee08a}
+.comp .btn{width:100%;margin-top:16px;padding:16px}
+.foot{background:#000;color:#8a9096;padding:60px 0 36px;font-size:14px}
+.foot .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.foot h4{color:#fff;font-size:14px;margin-bottom:10px}
+.foot li{list-style:none;margin:4px 0}
+.foot .dn{grid-column:1/-1;border-top:1px solid #1b1e22;padding-top:22px;margin-top:20px;font-size:12.5px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.1,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:1000px){
+ .nav nav{display:none}.burger{display:block}
+ .sup,.rally,.ct{grid-template-columns:1fr}.sc{min-height:440px}
+ .mgrid{grid-template-columns:1fr 1fr}.hrs{grid-template-columns:1fr 1fr}.svs{grid-template-columns:1fr}
+ .shead{flex-direction:column;align-items:flex-start}
+ .hero .sh{background:linear-gradient(0deg,rgba(11,13,16,.97) 30%,rgba(11,13,16,.4) 70%,rgba(11,13,16,.1))}
+ .hc{align-items:flex-end;padding-bottom:150px}.hint{display:none}
+}
+@media (max-width:640px){.wrap{width:calc(100% - 32px)}body{font-size:16px}.mgrid,.hrs{grid-template-columns:1fr}.hstats .wrap{gap:20px}.hc{padding-bottom:170px}.foot .wrap{grid-template-columns:1fr}.plab{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="demo"><b>Demo di restyling</b> non ufficiale per il Gruppo Fassina, realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Storia e dati dal sito attuale.</div>
-<header class="top"><a class="logo" href="#top">FASSINA</a>
-  <nav class="nav" aria-label="Principale"><a href="#storia">La storia</a><a href="#lusso">McLaren e Bentley</a><a href="#marchi">Marchi</a><a class="wa" href="#whatsapp">WhatsApp</a></nav>
-</header>
+<div class="demo">Demo di restyling non ufficiale per il Gruppo Fassina, realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Storia, foto, modelli e orari dal sito attuale.</div>
+<header class="nav" id="nav"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Gruppo Fassina, home"><b>FASSINA</b><span>Car Village, Milano</span></a>
+ <nav aria-label="Principale"><a class="nl" href="#supercar">McLaren e Bentley</a><a class="nl" href="#marchi">Modelli</a><a class="nl" href="#storia">La storia</a><a class="nl" href="#orari">Orari</a><a class="nl" href="#servizi">Servizi</a>
+  <a class="btn bp" href="#scrivici"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Scrivici</a></nav>
+ <button class="burger" id="burger" aria-label="Apri menu"><i></i><i></i><i></i></button>
+</div></header>
+<div class="mm" id="mm" role="dialog" aria-label="Menu"><button class="x" id="mmx" aria-label="Chiudi menu">×</button><a href="#supercar">McLaren e Bentley</a><a href="#marchi">Modelli</a><a href="#storia">La storia</a><a href="#orari">Orari</a><a href="#servizi">Servizi</a><a href="#scrivici">Scrivici</a></div>
+
 <main id="top">
-<section class="hero" aria-label="Una prova speciale di notte">
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="notes" aria-hidden="true"><small>Note del navigatore</small><b id="note">Partenza</b></div>
-  <div class="hc">
-    <div class="k rv">Dal 1982, la passione ci guida</div>
-    <h1 class="cp rv">Dalle prove speciali al Car Village.</h1>
-    <p class="rv">Tony Fassina lascia le corse e rileva la concessionaria Fiat di Vittorio Veneto. Oggi il gruppo ha a Milano il Car Village di via Grassi, oltre 50.000 mq dedicati all'auto, ed è distributore esclusivo McLaren e Bentley per l'Italia.</p>
-    <div class="cta rv"><a class="btn b" href="#whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Scrivici su WhatsApp</a><a class="btn w" href="#storia">Le tappe</a></div>
-  </div>
+<section class="hero" id="hero" aria-label="Il Car Village Fassina in 3D">
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <div class="sh"></div><div id="plabs"></div>
+ <div class="pcard" id="pcard"><b id="pcn"></b><p id="pcd"></p><small id="pcs"></small></div>
+ <div class="hc"><div class="wrap"><div class="l">
+  <div class="kick rv">Dal 1982, la passione ci guida</div>
+  <h1 class="rv">Tutti i marchi, <em class="s">un indirizzo.</em></h1>
+  <p class="hsub rv">Il Car Village di via Grassi 98 a Milano: dalla city car alla supercar, con McLaren e Bentley, il salone dell'usato e il service sotto lo stesso cielo.</p>
+  <div class="hb rv"><a class="btn bp" href="#marchi">Scopri i modelli</a><a class="btn bo" href="#scrivici">Scrivici su WhatsApp</a></div>
+ </div></div></div>
+ <div class="hstats"><div class="wrap"><div><b>50.000 mq</b><span>Car Village di via Grassi</span></div><div><b>10.000 mq</b><span>salone usato indoor</span></div><div><b>1982</b><span>prima concessionaria</span></div></div></div>
+ <div class="hint">Passa sui padiglioni</div>
 </section>
 
-<section class="big"><div class="sec">
-  <div class="rv"><b>50.000</b><p>metri quadrati al Car Village di via Grassi 98, a Milano.</p></div>
-  <div class="rv"><b>10.000</b><p>mq di salone dell'usato: nel 2023 lo showroom indoor più grande d'Italia.</p></div>
-  <div class="rv"><b>3°</b><p>in Italia per auto nuove vendute nel 1989, a pochi anni dalla prima concessionaria.</p></div>
-</div></section>
-
-<section class="sec" id="storia">
-  <h2 class="cp rv">Le prove speciali del gruppo.</h2>
-  <p class="sub rv">Come in un rally, una tappa dopo l'altra.</p>
-  <div class="stage rv">
-    <div class="st"><span class="ps">PS1 · 1982</span><b>Vittorio Veneto</b><p>Tony Fassina rileva la concessionaria Fiat in provincia di Treviso.</p></div>
-    <div class="st"><span class="ps">PS2 · anni '90</span><b>Pordenone, Padova, Mestre</b><p>Le acquisizioni: Fiat Zaja, Citycar e l'attuale Campello Motors.</p></div>
-    <div class="st"><span class="ps">PS3 · 1996</span><b>Volvo</b><p>Volvo Autopolar a Conegliano, poi Treviso, Belluno e Milano.</p></div>
-    <div class="st"><span class="ps">PS4 · 1997</span><b>Milano</b><p>La succursale Fiat di via Arona, accanto alla Fiera Campionaria.</p></div>
-    <div class="st"><span class="ps">PS5</span><b>Car Village</b><p>Via Grassi 98: oltre 50.000 mq, lo showroom più ampio di Milano.</p></div>
-    <div class="st"><span class="ps">PS6 · 2010</span><b>McLaren e Bentley</b><p>Distributore esclusivo per l'Italia, prima McLaren, poi Bentley.</p></div>
-    <div class="st"><span class="ps">PS7 · 2022</span><b>Top Dealers Italia</b><p>Il riconoscimento di Infomotori.com.</p></div>
-    <div class="st"><span class="ps">PS8 · 2023</span><b>10.000 mq di usato</b><p>Lo showroom indoor più grande d'Italia.</p></div>
+<section class="sec dk" id="supercar">
+ <div class="wrap">
+  <div class="shead rv"><div><h2 class="h2">Dalla city car <em class="s">alla supercar</em></h2><p class="lead">Il Gruppo Fassina è distributore McLaren e Bentley: showroom dedicati a Milano e, per Bentley, anche a Padova.</p></div></div>
+  <div class="sup">
+   <article class="sc rv"><img src="img/mclaren2.jpg" alt="Lo showroom McLaren Milano di notte"><div class="tx"><h3>McLaren Milano</h3><p>Lo showroom McLaren del gruppo, nel Car Village di via Grassi.</p><div class="meta"><span>Via G. B. Grassi 98, Milano</span><a href="tel:+39023564179">02 3564179</a></div><div class="acts"><a class="btn bp" href="https://milan.mclaren.com/it" target="_blank" rel="noopener">Sito McLaren Milano</a></div></div></article>
+   <article class="sc rv"><img src="img/bentley.jpg" alt="Lo showroom Bentley Milano"><div class="tx"><h3>Bentley Milano e Padova</h3><p>Due showroom Bentley, a Milano e a Padova.</p><div class="meta"><span>Via Grassi 98, Milano</span><span>Corso Stati Uniti 1/52, Padova</span><a href="tel:+39049698951">049 698951</a></div><div class="acts"><a class="btn bw" href="https://milano.bentleymotors.com/eu/it/home" target="_blank" rel="noopener">Sito Bentley Milano</a></div></div></article>
   </div>
+ </div>
 </section>
 
-<section class="sec" id="lusso" style="padding-top:0">
-  <h2 class="cp rv">Dalla city car alla supercar.</h2>
-  <div class="lux">
-    <div class="lx rv"><h3>McLaren Milano</h3><p>Via Giovanni Battista Grassi 98, Milano.</p><a href="tel:+39023564179">02 3564179</a></div>
-    <div class="lx rv"><h3>Bentley Milano e Padova</h3><p>Via Grassi 98, Milano e Corso Stati Uniti 1/52, Padova.</p><a href="tel:+39023564179">02 3564179 · 049 698951</a></div>
-  </div>
+<section class="sec" id="marchi">
+ <div class="wrap">
+  <div class="shead rv"><div><h2 class="h2">Scegli il marchio</h2><p class="lead">Una selezione dei modelli nuovi disponibili al Car Village. Ogni scheda porta alla gamma completa.</p></div></div>
+  <div class="btabs rv" id="btabs" role="tablist" aria-label="Marchi"></div>
+  <div class="mgrid" id="mgrid"></div>
+ </div>
 </section>
 
-<section class="sec" id="marchi" style="padding-top:0">
-  <h2 class="cp rv">Tutti i marchi, un indirizzo.</h2>
-  <p class="sub rv">Via Giovanni Battista Grassi 98, Milano. Salone usato e km 0 aperto anche la domenica.</p>
-  <div class="brands rv"><span>Fiat</span><span>Lancia</span><span>Alfa Romeo</span><span>Jeep</span><span>Abarth</span><span>MG</span><span>Volvo</span><span>Lepas</span><span>DESNER</span><span>DR</span><span>Leapmotor</span><span>Omoda</span><span>Jaecoo</span><span>Maxus</span><span>McLaren</span><span>Bentley</span></div>
+<section class="sec dk" id="storia">
+ <div class="wrap">
+  <div class="rally rv"><div><div class="kick">Le prove speciali del gruppo</div><h2 class="h2" style="margin-top:14px">Come in un rally, <em class="s">una tappa dopo l'altra.</em></h2><p class="lead">Nel 1982 Tony Fassina lascia le corse e rileva la concessionaria Fiat di Vittorio Veneto. Nel 1989 il gruppo è già terzo in Italia per auto nuove vendute.</p></div><img src="img/sede.jpg" alt="Vista aerea del Car Village Fassina" loading="lazy"></div>
+  <div class="ps rv">
+   <div><span class="k">PS1, 1982</span><b>Vittorio Veneto</b><p>Tony Fassina rileva la concessionaria Fiat in provincia di Treviso.</p></div>
+   <div><span class="k">PS2, anni '90</span><b>Pordenone, Padova, Mestre</b><p>Le acquisizioni: Fiat Zaja, Citycar e l'attuale Campello Motors.</p></div>
+   <div><span class="k">PS3, 1996</span><b>Volvo</b><p>Volvo Autopolar a Conegliano, poi Treviso, Belluno e Milano.</p></div>
+   <div><span class="k">PS4, 1997</span><b>Milano</b><p>La succursale Fiat di via Arona, accanto alla Fiera Campionaria.</p></div>
+   <div><span class="k">PS5</span><b>Car Village</b><p>Via Grassi 98: oltre 50.000 mq, lo showroom più ampio di Milano.</p></div>
+   <div><span class="k">PS6, 2010</span><b>McLaren e Bentley</b><p>Distributore esclusivo per l'Italia, prima McLaren, poi Bentley.</p></div>
+   <div><span class="k">PS7, 2022</span><b>Top Dealers Italia</b><p>Il riconoscimento di Infomotori.com.</p></div>
+   <div><span class="k">PS8, 2023</span><b>10.000 mq di usato</b><p>Lo showroom indoor più grande d'Italia.</p></div>
+  </div>
+ </div>
 </section>
 
-<section class="wa" id="whatsapp"><div class="sec">
-  <div><h2 class="cp">Scrivici, partiamo da qui.</h2><p class="sub">Scegli cosa ti serve: il messaggio arriva al WhatsApp Business del Gruppo Fassina. Centralino 02 345431.</p></div>
-  <div class="box">
-    <div class="l">Mi interessa</div><div class="chips" id="cB"><button class="on">un'auto nuova</button><button>un'auto usata o km 0</button><button>McLaren o Bentley</button><button>il noleggio a lungo termine</button><button>il service</button></div>
-    <div class="bub" id="bub"></div>
-    <a class="btn b" id="go" href="#" target="_blank" rel="noopener">Apri WhatsApp</a>
+<section class="sec" id="orari">
+ <div class="wrap">
+  <div class="shead rv"><div><h2 class="h2">Orari di via Grassi</h2><p class="lead">Lo stato si aggiorna in tempo reale. Il salone dell'usato è aperto anche la domenica, tranne da giugno a settembre.</p></div></div>
+  <div class="hrs" id="hrs"></div>
+ </div>
+</section>
+
+<section class="sec" id="servizi" style="padding-top:0">
+ <div class="wrap">
+  <div class="shead rv"><div><h2 class="h2">Servizi</h2></div></div>
+  <div class="svs">
+   <a class="svc rv" href="https://www.fassina.it/" target="_blank" rel="noopener"><img src="img/nlt.jpg" alt="" loading="lazy"><div><h3>Noleggio a lungo termine</h3><p>Canone mensile con servizi inclusi, per privati e aziende. Anche noleggio a breve.</p></div></a>
+   <a class="svc rv" href="https://www.fassina.it/" target="_blank" rel="noopener"><img src="img/tagliando.jpg" alt="" loading="lazy"><div><h3>Service e tagliando</h3><p>Officina in via Grassi, con un reparto dedicato a Fiat Professional.</p></div></a>
+   <div class="svc plain rv"><div><h3>Finanziamenti, assicurazioni e valutazione</h3><p>Finanziamenti su misura, assicurazioni e la valutazione della tua auto in permuta, semplice e sicura.</p></div></div>
   </div>
-</div></section>
+ </div>
+</section>
+
+<section class="sec dk" id="scrivici">
+ <div class="wrap ct">
+  <div class="rv"><h2 class="h2">Scrivici, <em class="s">partiamo da qui.</em></h2><p class="lead">Scegli cosa ti serve: il messaggio arriva al WhatsApp giusto, vendita o service.</p><div style="margin-top:24px;color:var(--mutD)">Centralino <a href="tel:+3902345431" style="color:#fff;font-weight:600">02 345431</a></div></div>
+  <div class="comp rv"><div class="g"><div class="dd" id="cW" data-label="Mi serve"></div><div class="dd" id="cB" data-label="Marchio"></div></div>
+   <div class="bub"><span id="bub"></span><small>adesso</small></div>
+   <div class="route"><i></i>Arriva a: <b id="route"></b></div>
+   <a class="btn bp" id="go" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Apri WhatsApp</a></div>
+ </div>
+</section>
 </main>
-<footer><div class="in"><div><b>Fassina S.p.A.</b><br>Via G. B. Grassi 98, Milano · P.IVA 12149680154</div><div><b>Questa è una demo</b><br>Restyling dimostrativo non ufficiale, realizzato da CarlHost. Non indicizzato.</div></div></footer>
+
+<footer class="foot"><div class="wrap">
+ <div><div class="logo" style="color:#fff"><b>FASSINA</b></div><p style="margin-top:14px">Fassina S.p.A., Via G. B. Grassi 98, Milano<br>P.IVA 12149680154</p></div>
+ <div><h4>Sedi</h4><ul><li>Car Village, Milano</li><li>Bentley Padova</li></ul></div>
+ <div><h4>Contatti</h4><ul><li><a href="tel:+3902345431">02 345431</a></li><li><a href="#scrivici">WhatsApp</a></li></ul></div>
+ <div class="dn"><b style="color:#fff">Questa è una demo.</b> Restyling dimostrativo non ufficiale realizzato da CarlHost. Il Car Village in 3D è una rappresentazione illustrativa. Marchi e immagini appartengono ai rispettivi titolari. Pagina non indicizzata.</div>
+</div></footer>
+
 <script>
-let b="un'auto nuova";
-function upd(){const t=`Salve, vorrei informazioni su ${b}.`;document.getElementById("bub").textContent=t;document.getElementById("go").href="https://wa.me/393389308055?text="+encodeURIComponent(t);}
-document.getElementById("cB").addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;x.parentNode.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));b=x.textContent;upd();});upd();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+const $=s=>document.querySelector(s),VEN="393389308055",SER="393758480162",wa=(n,t)=>`https://wa.me/${n}?text=${encodeURIComponent(t)}`;
+const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>',chev='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>';
+function DD(el,opts,val,onch,sub){const id=el.id+"L";
+ el.innerHTML=`<button type="button" class="ddb" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}"><small>${el.dataset.label}</small><b></b>${chev}</button><ul class="ddl" role="listbox" id="${id}">${opts.map((o,i)=>`<li role="option" aria-selected="false"><span>${o}</span>${sub&&sub[i]?`<em>${sub[i]}</em>`:""}${chk}</li>`).join("")}</ul>`;
+ const b=el.querySelector(".ddb"),li=[...el.querySelectorAll("li")];let cur=Math.max(0,opts.indexOf(val)),act=cur;
+ const set=(i,f)=>{cur=i;li.forEach((x,k)=>x.setAttribute("aria-selected",k===i));b.querySelector("b").textContent=opts[i];if(f)onch(opts[i],i)};
+ const hi=i=>{act=(i+li.length)%li.length;li.forEach((x,k)=>x.classList.toggle("act",k===act));li[act].scrollIntoView({block:"nearest"})};
+ const open=o=>{document.querySelectorAll(".dd.open").forEach(d=>{if(d!==el){d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")}});el.classList.toggle("open",o);b.setAttribute("aria-expanded",o);if(o)hi(cur)};
+ b.onclick=()=>open(!el.classList.contains("open"));
+ b.onkeydown=e=>{const o=el.classList.contains("open");if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!o)open(true);else hi(act+(e.key==="ArrowDown"?1:-1))}else if((e.key==="Enter"||e.key===" ")&&o){e.preventDefault();set(act,true);open(false)}else if(e.key==="Escape")open(false)};
+ li.forEach((x,k)=>{x.onclick=()=>{set(k,true);open(false);b.focus()};x.onmousemove=()=>hi(k)});set(cur,false);
+ return{set:v=>{const i=opts.indexOf(v);if(i>=0)set(i,false)}};}
+document.addEventListener("click",e=>{if(!e.target.closest(".dd"))document.querySelectorAll(".dd.open").forEach(d=>{d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")})});
+
+/* brands & models (cutouts from fassina.it) */
+const BR={"Fiat":[["grande-panda-hybrid","Grande Panda Hybrid"],["600e","600e"],["500-hybrid","500 Hybrid"],["pandina","Pandina"]],"Alfa Romeo":[["junior","Junior"],["tonale","Tonale"],["stelvio","Stelvio"],["giulia-quadrifoglio","Giulia Quadrifoglio"]],"Jeep":[["avenger","Avenger"],["compass","Compass"],["renegade-e-hybrid","Renegade e-Hybrid"],["grand-cherokee-4xe","Grand Cherokee 4xe"]],"Lancia":[["ypsilon-hf","Ypsilon HF"],["gamma-hybrid","Gamma Hybrid"]],"MG":[["zs","ZS"],["hs","HS"],["mgs5-ev","MGS5 EV"],["mg4-ev-urban","MG4 Urban"],["cyberster","Cyberster"]],"Leapmotor":[["t03","T03"],["b10","B10"],["c10","C10"]],"Lepas":[["l8","L8"]],"Volvo":[["ec40","EC40"],["es90","ES90"]]};
+const SLUG={"Fiat":"fiat","Alfa Romeo":"alfa-romeo","Jeep":"jeep","Lancia":"lancia","MG":"mg","Leapmotor":"leapmotor","Lepas":"lepas","Volvo":"volvo"};
+$("#btabs").innerHTML=Object.keys(BR).map(b=>`<button role="tab" aria-selected="false" data-b="${b}">${b}</button>`).join("");
+function br(b){document.querySelectorAll("#btabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.b===b));
+ $("#mgrid").innerHTML=BR[b].map((m,i)=>`<article class="mc" style="animation-delay:${i*.06}s"><div class="im"><img src="img/${m[0]}.webp" alt="${b} ${m[1]}" loading="lazy"></div><small>${b}</small><b>${m[1]}</b><div class="row"><a target="_blank" rel="noopener" href="${wa(VEN,`Buongiorno, vorrei un preventivo per ${b} ${m[1]}.`)}">Preventivo</a><a target="_blank" rel="noopener" href="https://www.fassina.it/auto/nuove/${SLUG[b]}/">Gamma</a></div></article>`).join("")}
+$("#btabs").onclick=e=>{const x=e.target.closest("button");if(x)br(x.dataset.b)};br("Fiat");
+
+/* hours with live status */
+const H=[{n:"Vendita nuovo",s:[[1,6,[[9,12.5],[14.5,19]]]],r:[["Lun-sab","9:00-12:30, 14:30-19:00"],["Domenica","chiuso da giugno a settembre"]]},
+ {n:"Salone usato e km 0",s:[[1,6,[[9,12.5],[14.5,19]]],[7,7,[[9,12.5],[15,18.5]]]],sun:1,r:[["Lun-sab","9:00-12:30, 14:30-19:00"],["Domenica","9:00-12:30, 15:00-18:30"]]},
+ {n:"Service",s:[[1,5,[[8,12.5],[14,17.5]]]],r:[["Lun-ven","8:00-12:30, 14:00-17:30"],["Fiat Professional","lun-ven 8:00-18:00"]]},
+ {n:"Ricambi",s:[[1,5,[[8.5,12],[14,17.5]]]],r:[["Lun-ven","8:30-12:00, 14:00-17:30"],["Uffici","lun-ven 8:30-12:30, 14:00-18:00"]]}];
+function op(h){const d=new Date(),wd=d.getDay()||7,t=d.getHours()+d.getMinutes()/60,m=d.getMonth()+1;return h.s.some(([a,b,sl])=>wd>=a&&wd<=b&&!(wd===7&&m>=6&&m<=9)&&sl.some(([x,y])=>t>=x&&t<y))}
+$("#hrs").innerHTML=H.map(h=>{const o=op(h);return`<div class="hc2 rv"><h3>${h.n}</h3><span class="st${o?" open":""}"><i></i>${o?"Aperto ora":"Chiuso ora"}</span><ul>${h.r.map(r=>`<li><span>${r[0]}</span>${r[1]}</li>`).join("")}</ul></div>`}).join("");
+
+/* composer */
+const NEEDS=[["un'auto nuova","v"],["un'auto usata o km 0","v"],["informazioni su McLaren o Bentley","v"],["il noleggio a lungo termine","v"],["prenotare un tagliando","s"],["un intervento in officina","s"]];
+const st={w:0,b:"Fiat"};
+function cu(){const n=NEEDS[st.w],sv=n[1]==="s";const t=`Buongiorno, vorrei ${n[0]}${st.b!=="Nessuno in particolare"&&!/McLaren/.test(n[0])?`, marchio ${st.b}`:""}.`;$("#bub").textContent=t;$("#route").textContent=sv?"Service Fassina, +39 375 848 0162":"Gruppo Fassina, +39 338 930 8055";$("#go").href=wa(sv?SER:VEN,t)}
+DD($("#cW"),NEEDS.map(n=>n[0]),NEEDS[0][0],(v,i)=>{st.w=i;cu()},NEEDS.map(n=>n[1]==="s"?"Service":"Vendita"));
+DD($("#cB"),[...Object.keys(BR),"Abarth","Omoda","Jaecoo","Maxus","DR","DESNER","Nessuno in particolare"],"Fiat",v=>{st.b=v;cu()});cu();
+
+const nav=$("#nav"),db=$(".demo"),hero=$("#hero");
+function onS(){nav.style.top=Math.max(0,db.offsetHeight-scrollY)+"px";nav.classList.toggle("solid",scrollY>hero.offsetHeight-90)}
+addEventListener("scroll",onS,{passive:true});addEventListener("resize",onS);onS();
+$("#burger").onclick=()=>$("#mm").classList.add("open");$("#mmx").onclick=()=>$("#mm").classList.remove("open");document.querySelectorAll("#mm a").forEach(a=>a.onclick=()=>$("#mm").classList.remove("open"));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const canvas=document.getElementById("gl"),noteEl=document.getElementById("note");
-let r;try{r=new THREE.WebGLRenderer({canvas,antialias:true});}catch(e){}
-if(r){
-const mobile=innerWidth<760;r.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:1.7));r.setClearColor(0x0D1424,1);
-const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0D1424,.028);
-const cam=new THREE.PerspectiveCamera(58,1,.1,400);
-// stars
-const sp=new Float32Array(1500*3);for(let i=0;i<1500;i++){const a=Math.random()*Math.PI*2,e=Math.random()*.9+.05,R=180;sp[i*3]=Math.cos(a)*Math.cos(e)*R;sp[i*3+1]=Math.sin(e)*R;sp[i*3+2]=Math.sin(a)*Math.cos(e)*R;}
-const sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.BufferAttribute(sp,3));const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xcfd8ec,size:.7,fog:false}));scene.add(stars);
-// winding closed stage
-const pts=[];for(let i=0;i<14;i++){const a=i/14*Math.PI*2;const R=60+Math.sin(a*3)*18+Math.cos(a*5)*9;pts.push(new THREE.Vector3(Math.cos(a)*R,Math.sin(a*2)*4+Math.cos(a*3)*2.5,Math.sin(a)*R));}
-const C=new THREE.CatmullRomCurve3(pts,true,"catmullrom",.5);
-const N=1400,W=2.6;const pos=[],uv=[],idx=[];const up=new THREE.Vector3(0,1,0);
-for(let i=0;i<=N;i++){const t=i/N,p=C.getPointAt(t%1),tg=C.getTangentAt(t%1),n=new THREE.Vector3().crossVectors(up,tg).normalize();
- const a=p.clone().addScaledVector(n,W),b=p.clone().addScaledVector(n,-W);pos.push(a.x,a.y,a.z,b.x,b.y,b.z);uv.push(t*120,0,t*120,1);if(i<N){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}}
-const rg=new THREE.BufferGeometry();rg.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));rg.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));rg.setIndex(idx);rg.computeVertexNormals();
-const road=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({color:0x8b7a63,roughness:1,side:THREE.DoubleSide}));scene.add(road);
-// terrain under/around (dark)
-const tg2=new THREE.PlaneGeometry(400,400,120,120);tg2.rotateX(-Math.PI/2);const tp=tg2.attributes.position;
-const samples=[];for(let i=0;i<400;i++)samples.push(C.getPointAt(i/400));
-for(let i=0;i<tp.count;i++){const x=tp.getX(i),z=tp.getZ(i);let d=1e9,hy=0;for(let j=0;j<400;j+=4){const s=samples[j];const dd=(s.x-x)**2+(s.z-z)**2;if(dd<d){d=dd;hy=s.y;}}d=Math.sqrt(d);tp.setY(i,hy-.25+Math.max(0,d-4)*.18+Math.sin(x*.07)*Math.cos(z*.06)*2*Math.min(1,d/20));}
-tg2.computeVertexNormals();scene.add(new THREE.Mesh(tg2,new THREE.MeshStandardMaterial({color:0x1b2a22,roughness:1})));
-// trees
-const NT=mobile?500:1100;const tree=new THREE.InstancedMesh(new THREE.ConeGeometry(.9,4.2,6),new THREE.MeshStandardMaterial({color:0x14251b,roughness:1}),NT);
-const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s3=new THREE.Vector3();let k=0,g=0;
-while(k<NT&&g<NT*30){g++;const x=Math.random()*240-120,z=Math.random()*240-120;let d=1e9,hy=0;for(let j=0;j<400;j+=4){const s=samples[j];const dd=(s.x-x)**2+(s.z-z)**2;if(dd<d){d=dd;hy=s.y;}}d=Math.sqrt(d);if(d<5.5||d>40)continue;const sc=.8+Math.random()*.9;s3.set(sc,sc,sc);m4.compose(new THREE.Vector3(x,hy+(d-4)*.18+2*sc,z),q,s3);tree.setMatrixAt(k++,m4);}
-tree.count=k;scene.add(tree);
-scene.add(new THREE.HemisphereLight(0x3a4a70,0x0b0f18,.35));
-// rally car
-const car=new THREE.Group();const paint=new THREE.MeshStandardMaterial({color:0xf2f4f7,metalness:.4,roughness:.35});
-const body=new THREE.Mesh(new THREE.BoxGeometry(1.7,.55,3.8),paint);body.position.y=.55;car.add(body);
-const cab=new THREE.Mesh(new THREE.BoxGeometry(1.45,.5,1.9),new THREE.MeshStandardMaterial({color:0x111622,metalness:.3,roughness:.2}));cab.position.set(0,1.05,-.2);car.add(cab);
-const stripe=new THREE.Mesh(new THREE.BoxGeometry(.5,.56,3.82),new THREE.MeshStandardMaterial({color:0x1F4FB5}));stripe.position.y=.56;car.add(stripe);
-[[-.8,1.3],[.8,1.3],[-.8,-1.3],[.8,-1.3]].forEach(([x,z])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.28,14),new THREE.MeshStandardMaterial({color:0x0a0a0a}));w.rotation.z=Math.PI/2;w.position.set(x,.36,z);car.add(w);});
-const tl=new THREE.Mesh(new THREE.BoxGeometry(1.5,.1,.05),new THREE.MeshBasicMaterial({color:0xff2a2a}));tl.position.set(0,.7,-1.92);car.add(tl);
-const spotA=new THREE.SpotLight(0xfff1d0,140,90,.42,.5,1.4),spotB=spotA.clone();spotA.position.set(-.5,.8,1.9);spotB.position.set(.5,.8,1.9);
-const tgtA=new THREE.Object3D(),tgtB=new THREE.Object3D();tgtA.position.set(-.8,0,20);tgtB.position.set(.8,0,20);car.add(spotA,spotB,tgtA,tgtB);spotA.target=tgtA;spotB.target=tgtB;
-const bar=new THREE.PointLight(0xfff1d0,6,12);bar.position.set(0,1.5,3);car.add(bar);
-const fill=new THREE.PointLight(0xb9c8ff,14,9,1.5);fill.position.set(0,3.2,-4);car.add(fill);
-scene.add(car);
-// dust
-const ND=mobile?500:900;const dp=new Float32Array(ND*3),dl=[];for(let i=0;i<ND;i++)dl.push({life:Math.random(),v:new THREE.Vector3()});
-const dg=new THREE.BufferGeometry();dg.setAttribute("position",new THREE.BufferAttribute(dp,3));
-const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xE2B26A,size:.7,transparent:true,opacity:.55,depthWrite:false}));scene.add(dust);
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<760?70:58;cam.updateProjectionMatrix();}
-addEventListener("resize",resize);resize();
-let mx=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;},{passive:true});
-const clock=new THREE.Clock();let u=0,last=-1;const P=new THREE.Vector3(),T=new THREE.Vector3(),T2=new THREE.Vector3(),back=new THREE.Vector3();
-const NOTES=[["Destra 4 lunga","r"],["Sinistra 3 stringe","l"],["Dosso, non tagliare","s"],["Destra 5 in uscita","r"],["Sinistra 2 attenzione","l"],["Lungo, pieno","s"]];
-function frame(){const dt=Math.min(.05,clock.getDelta());if(!reduce)u=(u+dt*.012)%1;
- C.getPointAt(u,P);C.getTangentAt(u,T);C.getTangentAt((u+.012)%1,T2);
- car.position.copy(P).add(new THREE.Vector3(0,.05,0));car.lookAt(P.clone().add(T));
- back.copy(P).addScaledVector(T,-11).add(new THREE.Vector3(mx*4,4.6,0));cam.position.lerp(back,.12);cam.lookAt(P.clone().addScaledVector(T,8).add(new THREE.Vector3(0,1,0)));
- stars.position.copy(cam.position);
- for(let i=0;i<ND;i++){const d=dl[i];d.life+=dt*1.3;if(d.life>1){d.life=0;const o=car.localToWorld(new THREE.Vector3((Math.random()-.5)*1.6,.2,-2));dp[i*3]=o.x;dp[i*3+1]=o.y;dp[i*3+2]=o.z;d.v.set((Math.random()-.5)*1.5,Math.random()*1.2+.3,(Math.random()-.5)*1.5).addScaledVector(T,-2);}dp[i*3]+=d.v.x*dt;dp[i*3+1]+=d.v.y*dt;dp[i*3+2]+=d.v.z*dt;}
- dg.attributes.position.needsUpdate=true;
- const turn=T.x*T2.z-T.z*T2.x;const seg=Math.floor(u*36);if(seg!==last){last=seg;const pick=Math.abs(turn)<.004?NOTES.filter(n=>n[1]==="s"):NOTES.filter(n=>n[1]===(turn>0?"l":"r"));noteEl.textContent=pick[seg%pick.length][0];}
- r.render(scene,cam);requestAnimationFrame(frame);}
-frame();
+const canvas=document.getElementById("gl"),hero=document.getElementById("hero");
+let R;try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"})}catch(e){}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.outputColorSpace=THREE.SRGBColorSpace;R.setClearColor(0,0);R.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b0d10,30,70);
+const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(34,1,.1,200);
+scene.add(new THREE.HemisphereLight(0x8fa3c0,0x0b0d10,.5));
+const dl=new THREE.DirectionalLight(0xffe2c0,.9);dl.position.set(-10,16,8);scene.add(dl);
+/* ground with grid + parking stalls */
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.ShaderMaterial({transparent:true,
+ vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`varying vec3 vW;float ln(float v,float w){float f=abs(fract(v)-.5);float d=fwidth(v);return 1.-smoothstep(d*w*.5,d*w*1.5,.5-f);}
+ void main(){vec3 c=vec3(.05,.058,.068);float g=max(ln(vW.x*.25,1.),ln(vW.z*.25,1.))*.06;float road=smoothstep(1.7,1.5,abs(vW.z));c=mix(c,vec3(.075,.08,.09),road);
+ float dash=step(.5,fract(vW.x*.25))*smoothstep(.06,.0,abs(vW.z))*road;c+=vec3(.5,.45,.35)*dash*.35;c+=g;
+ float r=length(vW.xz);float a=1.-smoothstep(26.,44.,r);gl_FragColor=vec4(c,a);
+ #include <colorspace_fragment>
+ }`}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+/* window band texture */
+const wc=document.createElement("canvas");wc.width=256;wc.height=128;const wx=wc.getContext("2d");wx.fillStyle="#000";wx.fillRect(0,0,256,128);
+const gr=wx.createLinearGradient(0,40,0,110);gr.addColorStop(0,"rgba(255,226,180,0)");gr.addColorStop(.25,"rgba(255,226,180,.95)");gr.addColorStop(.8,"rgba(255,200,140,.7)");gr.addColorStop(1,"rgba(255,200,140,0)");wx.fillStyle=gr;wx.fillRect(0,44,256,66);
+for(let x=0;x<256;x+=32){wx.fillStyle="rgba(0,0,0,.55)";wx.fillRect(x,44,3,66)}
+const winT=new THREE.CanvasTexture(wc);winT.colorSpace=THREE.SRGBColorSpace;winT.wrapS=THREE.RepeatWrapping;
+/* pavilions */
+const PV=[
+ {n:"Salone usato e km 0",d:"10.000 mq indoor: lo showroom dell'usato più grande d'Italia.",s:"Aperto anche la domenica",x:-8,z:-6.2,w:11,dd:6,h:1.8,c:0xffe2b4},
+ {n:"Multibrand",d:"Fiat, Lancia, Alfa Romeo, Jeep e Abarth.",s:"Vendita e service",x:3.6,z:-5.4,w:8,dd:4.8,h:2.4,c:0xffe2b4},
+ {n:"Fiat Professional",d:"Veicoli commerciali e service dedicato.",s:"Service lun-ven 8:00-18:00",x:11.6,z:-5,w:5,dd:4,h:1.9,c:0xd9e6ff},
+ {n:"McLaren Milano",d:"Lo showroom McLaren del gruppo.",s:"02 3564179",x:-9.5,z:5,w:4.2,dd:3.4,h:2.9,c:0xff8a2a,hot:1},
+ {n:"Bentley Milano",d:"Showroom Bentley, anche a Padova.",s:"Bentley Milano e Padova",x:-4.4,z:5.2,w:4.2,dd:3.4,h:2.9,c:0xb9ffcf},
+ {n:"Volvo",d:"Volvo Milano, nel Car Village dal 1996 con il gruppo.",s:"EC40, ES90 e gamma",x:1,z:5,w:4.6,dd:3.6,h:2.2,c:0xd9e6ff},
+ {n:"MG",d:"MG Milano: ZS, HS, MGS5 EV e Cyberster.",s:"Showroom MG",x:6.2,z:5,w:4.4,dd:3.6,h:2.1,c:0xffd0d0},
+ {n:"Nuovi marchi",d:"Leapmotor, Lepas, Omoda, Jaecoo, DR, DESNER e Maxus.",s:"Elettrico e ibrido",x:11.8,z:5.4,w:5.6,dd:4,h:1.9,c:0xcfe7ff}];
+const meshes=[],labs=[];const labEl=document.getElementById("plabs");
+PV.forEach((p,i)=>{const g=new THREE.Group();g.position.set(p.x,0,p.z);
+ const side=new THREE.MeshStandardMaterial({color:0x15181d,metalness:.7,roughness:.28,envMapIntensity:.8,emissive:new THREE.Color(p.c),emissiveMap:winT.clone(),emissiveIntensity:.0});
+ side.emissiveMap.repeat.set(p.w/2,1);side.emissiveMap.needsUpdate=true;
+ const top=new THREE.MeshStandardMaterial({color:0x1d2127,metalness:.4,roughness:.6,envMapIntensity:.5});
+ const box=new THREE.Mesh(new THREE.BoxGeometry(p.w,p.h,p.dd),[side,side,top,top,side,side]);box.position.y=p.h/2;box.userData.i=i;g.add(box);
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry),new THREE.LineBasicMaterial({color:p.c,transparent:true,opacity:.35}));e.position.y=p.h/2;g.add(e);
+ const halo=new THREE.Mesh(new THREE.PlaneGeometry(p.w+2.4,p.dd+2.4),new THREE.MeshBasicMaterial({color:p.c,transparent:true,opacity:.0,blending:THREE.AdditiveBlending,depthWrite:false}));halo.rotation.x=-Math.PI/2;halo.position.y=.02;g.add(halo);
+ scene.add(g);meshes.push({box,side,e,halo,p,g,base:0});
+ const d=document.createElement("div");d.className="plab"+(p.hot?" hot":"");d.innerHTML=`<span>${p.n}</span>`;labEl.appendChild(d);labs.push(d)});
+/* trees */
+const tg=new THREE.ConeGeometry(.35,1.1,7),tm=new THREE.MeshStandardMaterial({color:0x1a2a22,roughness:.9});const TN=46,trees=new THREE.InstancedMesh(tg,tm,TN);const M4=new THREE.Matrix4();
+for(let i=0;i<TN;i++){const side=i%2?1:-1;const x=-20+i*0.9;M4.makeTranslation(x,.55,side*(2.4+Math.random()*.3));trees.setMatrixAt(i,M4)}scene.add(trees);
+/* traffic light trails along via Grassi */
+const CN=60,cars=new THREE.InstancedMesh(new THREE.BoxGeometry(.6,.06,.12),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),CN);const cs=[];
+for(let i=0;i<CN;i++){const dir=i%2?1:-1;cs.push({x:Math.random()*60-30,dir,sp:3+Math.random()*3,z:dir>0?-.7:.7});cars.setColorAt(i,new THREE.Color(dir>0?0xfff1d6:0xff4a3a))}scene.add(cars);
+let W=1,H=1,mob=false;
+function size(){W=hero.clientWidth;H=hero.clientHeight;mob=W<1000;R.setSize(W,H,false);cam.aspect=W/H;if(!mob)cam.setViewOffset(W,H,-W*.2,0,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix()}
+size();addEventListener("resize",size);
+const ray=new THREE.Raycaster(),v2=new THREE.Vector2(99,99),v=new THREE.Vector3();let hov=-1,mx=0,my=0;
+const card=document.getElementById("pcard");
+hero.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;v2.set(mx*2,-my*2);ray.setFromCamera(v2,cam);const h=ray.intersectObjects(meshes.map(m=>m.box))[0];hov=h?h.object.userData.i:-1;
+ if(hov>=0&&!e.target.closest(".l")){const p=PV[hov];document.getElementById("pcn").textContent=p.n;document.getElementById("pcd").textContent=p.d;document.getElementById("pcs").textContent=p.s;card.style.left=Math.min(W-300,e.clientX-r.left+18)+"px";card.style.top=Math.max(80,e.clientY-r.top-20)+"px";card.classList.add("on")}else card.classList.remove("on")});
+hero.addEventListener("pointerleave",()=>{hov=-1;card.classList.remove("on")});
+const T0=performance.now();let lt=T0,vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(hero);
+const tmp=new THREE.Object3D();
+function frame(){const now=performance.now(),t=(now-T0)/1000,dt=Math.min((now-lt)/1000,.05);lt=now;const intro=reduce?1:Math.min(1,t/2.6),ei=1-Math.pow(1-intro,3);
+ meshes.forEach((m,i)=>{const k=reduce?1:Math.min(1,Math.max(0,(t-.3-i*.12)/.9));const e=1-Math.pow(1-k,3);m.g.scale.set(1,Math.max(.001,e),1);
+  const on=hov===i?1:0;m.base+=(on-m.base)*.12;m.side.emissiveIntensity=(.55+m.base*1.1)*e;m.e.material.opacity=.25+m.base*.6;m.halo.material.opacity=(.04+m.base*.16)*e});
+ cs.forEach((c,i)=>{c.x+=c.dir*c.sp*dt*(reduce?0:1);if(c.x>30)c.x=-30;if(c.x<-30)c.x=30;tmp.position.set(c.x,.08,c.z);tmp.updateMatrix();cars.setMatrixAt(i,tmp.matrix)});cars.instanceMatrix.needsUpdate=true;
+ const a=-.55+(reduce?0:Math.sin(t*.06)*.2)+mx*.25,dist=mob?36:30;
+ cam.position.set(Math.sin(a)*dist,(mob?22:15)-my*2+(1-ei)*10,Math.cos(a)*dist+(1-ei)*6);cam.lookAt(1,0,0);
+ meshes.forEach((m,i)=>{v.set(m.p.x,m.p.h+.5,m.p.z);v.project(cam);const x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;labs[i].style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;labs[i].classList.toggle("on",ei>.8&&x>(mob?0:W*.42)&&x<W-20&&y>80&&y<H-110)});
+ R.render(scene,cam)}
+function tick(){requestAnimationFrame(tick);if(vis)frame()}
+tick();window.__g={frame};
 }
 </script>
 </body>
