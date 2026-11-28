@@ -379,7 +379,7 @@ for(let i=0;i<TN;i++){const side=i%2?1:-1;const x=-20+i*0.9;M4.makeTranslation(x
 const CN=60,cars=new THREE.InstancedMesh(new THREE.BoxGeometry(.6,.06,.12),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),CN);const cs=[];
 for(let i=0;i<CN;i++){const dir=i%2?1:-1;cs.push({x:Math.random()*60-30,dir,sp:3+Math.random()*3,z:dir>0?-.7:.7});cars.setColorAt(i,new THREE.Color(dir>0?0xfff1d6:0xff4a3a))}scene.add(cars);
 let W=1,H=1,mob=false;
-function size(){W=hero.clientWidth;H=hero.clientHeight;mob=W<1000;R.setSize(W,H,false);cam.aspect=W/H;if(!mob)cam.setViewOffset(W,H,-W*.2,0,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix()}
+function size(){W=hero.clientWidth;H=hero.clientHeight;mob=W<1000;R.setSize(W,H,false);cam.aspect=W/H;if(!mob)cam.setViewOffset(W,H,-W*.2,0,W,H);else cam.setViewOffset(W,H,0,H*.22,W,H);cam.updateProjectionMatrix()}
 size();addEventListener("resize",size);
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(99,99),v=new THREE.Vector3();let hov=-1,mx=0,my=0;
 const card=document.getElementById("pcard");
