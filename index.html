@@ -96,7 +96,7 @@ em.s{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;lett
 .btabs button:hover{box-shadow:0 0 0 1px var(--ink)}
 .btabs button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:none}
 .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
-.mc{background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:18px 18px 20px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;animation:pop .5s both}
+.mc{background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:18px 18px 20px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
 .mc:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--ink),0 20px 40px -24px rgba(0,0,0,.35)}
 @keyframes pop{from{opacity:0;transform:translateY(12px)}}
 .mc .im{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 60%,#f1f2f3,#fff)}
@@ -366,7 +366,7 @@ const meshes=[],labs=[];const labEl=document.getElementById("plabs");
 PV.forEach((p,i)=>{const g=new THREE.Group();g.position.set(p.x,0,p.z);
  const side=new THREE.MeshStandardMaterial({color:0x15181d,metalness:.7,roughness:.28,envMapIntensity:.8,emissive:new THREE.Color(p.c),emissiveMap:winT.clone(),emissiveIntensity:.0});
  side.emissiveMap.repeat.set(p.w/2,1);side.emissiveMap.needsUpdate=true;
- const top=new THREE.MeshStandardMaterial({color:0x1d2127,metalness:.4,roughness:.6,envMapIntensity:.5});
+ const top=new THREE.MeshStandardMaterial({color:0x343a43,metalness:.5,roughness:.45,envMapIntensity:1});
  const box=new THREE.Mesh(new THREE.BoxGeometry(p.w,p.h,p.dd),[side,side,top,top,side,side]);box.position.y=p.h/2;box.userData.i=i;g.add(box);
  const e=new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry),new THREE.LineBasicMaterial({color:p.c,transparent:true,opacity:.35}));e.position.y=p.h/2;g.add(e);
  const halo=new THREE.Mesh(new THREE.PlaneGeometry(p.w+2.4,p.dd+2.4),new THREE.MeshBasicMaterial({color:p.c,transparent:true,opacity:.0,blending:THREE.AdditiveBlending,depthWrite:false}));halo.rotation.x=-Math.PI/2;halo.position.y=.02;g.add(halo);
@@ -390,7 +390,7 @@ const T0=performance.now();let lt=T0,vis=true;new IntersectionObserver(es=>vis=e
 const tmp=new THREE.Object3D();
 function frame(){const now=performance.now(),t=(now-T0)/1000,dt=Math.min((now-lt)/1000,.05);lt=now;const intro=reduce?1:Math.min(1,t/2.6),ei=1-Math.pow(1-intro,3);
  meshes.forEach((m,i)=>{const k=reduce?1:Math.min(1,Math.max(0,(t-.3-i*.12)/.9));const e=1-Math.pow(1-k,3);m.g.scale.set(1,Math.max(.001,e),1);
-  const on=hov===i?1:0;m.base+=(on-m.base)*.12;m.side.emissiveIntensity=(.75+m.base*.9)*e;m.e.material.opacity=.25+m.base*.6;m.halo.material.opacity=(.04+m.base*.16)*e});
+  const on=hov===i?1:0;m.base+=(on-m.base)*.12;m.side.emissiveIntensity=(.75+m.base*.9)*e;m.e.material.opacity=.45+m.base*.5;m.halo.material.opacity=(.07+m.base*.18)*e});
  cs.forEach((c,i)=>{c.x+=c.dir*c.sp*dt*(reduce?0:1);if(c.x>30)c.x=-30;if(c.x<-30)c.x=30;tmp.position.set(c.x,.08,c.z);tmp.updateMatrix();cars.setMatrixAt(i,tmp.matrix)});cars.instanceMatrix.needsUpdate=true;
  const a=-.5+(reduce?0:Math.sin(t*.06)*.2)+mx*.25,dist=mob?50:42;
  cam.position.set(Math.sin(a)*dist,(mob?34:25)-my*2+(1-ei)*10,Math.cos(a)*dist+(1-ei)*6);cam.lookAt(1.5,0,-.5);
