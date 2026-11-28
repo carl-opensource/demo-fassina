@@ -331,7 +331,7 @@ const canvas=document.getElementById("gl"),hero=document.getElementById("hero");
 let R;try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"})}catch(e){}
 if(R){
 R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.outputColorSpace=THREE.SRGBColorSpace;R.setClearColor(0,0);R.toneMapping=THREE.ACESFilmicToneMapping;
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b0d10,30,70);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b0d10,45,95);
 const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
 const cam=new THREE.PerspectiveCamera(34,1,.1,200);
 scene.add(new THREE.HemisphereLight(0x8fa3c0,0x0b0d10,.5));
@@ -346,9 +346,11 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.ShaderMat
  #include <colorspace_fragment>
  }`}));ground.rotation.x=-Math.PI/2;scene.add(ground);
 /* window band texture */
-const wc=document.createElement("canvas");wc.width=256;wc.height=128;const wx=wc.getContext("2d");wx.fillStyle="#000";wx.fillRect(0,0,256,128);
-const gr=wx.createLinearGradient(0,40,0,110);gr.addColorStop(0,"rgba(255,226,180,0)");gr.addColorStop(.25,"rgba(255,226,180,.95)");gr.addColorStop(.8,"rgba(255,200,140,.7)");gr.addColorStop(1,"rgba(255,200,140,0)");wx.fillStyle=gr;wx.fillRect(0,44,256,66);
-for(let x=0;x<256;x+=32){wx.fillStyle="rgba(0,0,0,.55)";wx.fillRect(x,44,3,66)}
+const wc=document.createElement("canvas");wc.width=256;wc.height=256;const wx=wc.getContext("2d");wx.fillStyle="#000";wx.fillRect(0,0,256,256);
+const gr=wx.createLinearGradient(0,150,0,236);gr.addColorStop(0,"rgba(255,228,190,.95)");gr.addColorStop(1,"rgba(255,210,160,.55)");wx.fillStyle=gr;wx.fillRect(0,150,256,86);
+wx.fillStyle="rgba(255,235,210,.9)";wx.fillRect(0,146,256,3);
+for(let x=0;x<256;x+=21){wx.fillStyle="rgba(0,0,0,.7)";wx.fillRect(x,150,2,86)}
+wx.fillStyle="rgba(255,230,200,.18)";for(let x=8;x<256;x+=21)wx.fillRect(x,60,6,40);
 const winT=new THREE.CanvasTexture(wc);winT.colorSpace=THREE.SRGBColorSpace;winT.wrapS=THREE.RepeatWrapping;
 /* pavilions */
 const PV=[
@@ -371,8 +373,8 @@ PV.forEach((p,i)=>{const g=new THREE.Group();g.position.set(p.x,0,p.z);
  scene.add(g);meshes.push({box,side,e,halo,p,g,base:0});
  const d=document.createElement("div");d.className="plab"+(p.hot?" hot":"");d.innerHTML=`<span>${p.n}</span>`;labEl.appendChild(d);labs.push(d)});
 /* trees */
-const tg=new THREE.ConeGeometry(.35,1.1,7),tm=new THREE.MeshStandardMaterial({color:0x1a2a22,roughness:.9});const TN=46,trees=new THREE.InstancedMesh(tg,tm,TN);const M4=new THREE.Matrix4();
-for(let i=0;i<TN;i++){const side=i%2?1:-1;const x=-20+i*0.9;M4.makeTranslation(x,.55,side*(2.4+Math.random()*.3));trees.setMatrixAt(i,M4)}scene.add(trees);
+const tg=new THREE.SphereGeometry(.32,10,8),tm=new THREE.MeshStandardMaterial({color:0x2c4436,roughness:.8});const TN=46,trees=new THREE.InstancedMesh(tg,tm,TN);const M4=new THREE.Matrix4();
+for(let i=0;i<TN;i++){const side=i%2?1:-1;const x=-20+i*0.9;M4.makeTranslation(x,.32,side*(2.35+Math.random()*.2));trees.setMatrixAt(i,M4)}scene.add(trees);
 /* traffic light trails along via Grassi */
 const CN=60,cars=new THREE.InstancedMesh(new THREE.BoxGeometry(.6,.06,.12),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),CN);const cs=[];
 for(let i=0;i<CN;i++){const dir=i%2?1:-1;cs.push({x:Math.random()*60-30,dir,sp:3+Math.random()*3,z:dir>0?-.7:.7});cars.setColorAt(i,new THREE.Color(dir>0?0xfff1d6:0xff4a3a))}scene.add(cars);
@@ -388,10 +390,10 @@ const T0=performance.now();let lt=T0,vis=true;new IntersectionObserver(es=>vis=e
 const tmp=new THREE.Object3D();
 function frame(){const now=performance.now(),t=(now-T0)/1000,dt=Math.min((now-lt)/1000,.05);lt=now;const intro=reduce?1:Math.min(1,t/2.6),ei=1-Math.pow(1-intro,3);
  meshes.forEach((m,i)=>{const k=reduce?1:Math.min(1,Math.max(0,(t-.3-i*.12)/.9));const e=1-Math.pow(1-k,3);m.g.scale.set(1,Math.max(.001,e),1);
-  const on=hov===i?1:0;m.base+=(on-m.base)*.12;m.side.emissiveIntensity=(.55+m.base*1.1)*e;m.e.material.opacity=.25+m.base*.6;m.halo.material.opacity=(.04+m.base*.16)*e});
+  const on=hov===i?1:0;m.base+=(on-m.base)*.12;m.side.emissiveIntensity=(.75+m.base*.9)*e;m.e.material.opacity=.25+m.base*.6;m.halo.material.opacity=(.04+m.base*.16)*e});
  cs.forEach((c,i)=>{c.x+=c.dir*c.sp*dt*(reduce?0:1);if(c.x>30)c.x=-30;if(c.x<-30)c.x=30;tmp.position.set(c.x,.08,c.z);tmp.updateMatrix();cars.setMatrixAt(i,tmp.matrix)});cars.instanceMatrix.needsUpdate=true;
- const a=-.55+(reduce?0:Math.sin(t*.06)*.2)+mx*.25,dist=mob?36:30;
- cam.position.set(Math.sin(a)*dist,(mob?22:15)-my*2+(1-ei)*10,Math.cos(a)*dist+(1-ei)*6);cam.lookAt(1,0,0);
+ const a=-.5+(reduce?0:Math.sin(t*.06)*.2)+mx*.25,dist=mob?50:42;
+ cam.position.set(Math.sin(a)*dist,(mob?34:25)-my*2+(1-ei)*10,Math.cos(a)*dist+(1-ei)*6);cam.lookAt(1.5,0,-.5);
  meshes.forEach((m,i)=>{v.set(m.p.x,m.p.h+.5,m.p.z);v.project(cam);const x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;labs[i].style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;labs[i].classList.toggle("on",ei>.8&&x>(mob?0:W*.42)&&x<W-20&&y>80&&y<H-110)});
  R.render(scene,cam)}
 function tick(){requestAnimationFrame(tick);if(vis)frame()}
