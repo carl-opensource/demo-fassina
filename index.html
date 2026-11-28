@@ -193,11 +193,12 @@ const tl=new THREE.Mesh(new THREE.BoxGeometry(1.5,.1,.05),new THREE.MeshBasicMat
 const spotA=new THREE.SpotLight(0xfff1d0,140,90,.42,.5,1.4),spotB=spotA.clone();spotA.position.set(-.5,.8,1.9);spotB.position.set(.5,.8,1.9);
 const tgtA=new THREE.Object3D(),tgtB=new THREE.Object3D();tgtA.position.set(-.8,0,20);tgtB.position.set(.8,0,20);car.add(spotA,spotB,tgtA,tgtB);spotA.target=tgtA;spotB.target=tgtB;
 const bar=new THREE.PointLight(0xfff1d0,6,12);bar.position.set(0,1.5,3);car.add(bar);
+const fill=new THREE.PointLight(0xb9c8ff,14,9,1.5);fill.position.set(0,3.2,-4);car.add(fill);
 scene.add(car);
 // dust
 const ND=mobile?500:900;const dp=new Float32Array(ND*3),dl=[];for(let i=0;i<ND;i++)dl.push({life:Math.random(),v:new THREE.Vector3()});
 const dg=new THREE.BufferGeometry();dg.setAttribute("position",new THREE.BufferAttribute(dp,3));
-const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xE2B26A,size:.35,transparent:true,opacity:.45,depthWrite:false}));scene.add(dust);
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xE2B26A,size:.7,transparent:true,opacity:.55,depthWrite:false}));scene.add(dust);
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<760?70:58;cam.updateProjectionMatrix();}
 addEventListener("resize",resize);resize();
 let mx=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;},{passive:true});
